@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maryam Global Consultancy – Trusted Path to Study Abroad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    :root {
+      --navy:       #1a1f6e;
+      --navy-dark:  #111450;
+      --navy-light: #2a3080;
+      --sky:        #2196d3;
+      --sky-light:  #42aee8;
+      --sky-pale:   #e8f5fd;
+      --orange:     #f57c00;
+      --orange-light:#ff9800;
+      --white:      #ffffff;
+      --light-bg:   #f4f8fd;
+      --gray:       #6c757d;
+      --dark-text:  #1a1a2e;
+      --border:     #dce8f5;
+      --shadow:     0 8px 32px rgba(26,31,110,.10);
+      --shadow-hover: 0 16px 48px rgba(26,31,110,.18);
+      --radius:     12px;
+      --radius-lg:  20px;
+      --tr:         .3s cubic-bezier(.4,0,.2,1);
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Montserrat',sans-serif; color:var(--dark-text); background:var(--white); overflow-x:hidden; }
+
+    /* ---- TOP BAR ---- */
+    .top-bar { background:var(--navy-dark); color:#a8b4d8; font-size:.78rem; font-weight:500; letter-spacing:.02em; padding:7px 0; }
+    .top-bar a { color:#a8b4d8; text-decoration:none; transition:color var(--tr); }
+    .top-bar a:hover { color:var(--orange-light); }
+    .top-socials a { color:#a8b4d8; font-size:1rem; margin-left:12px; transition:color var(--tr); }
+    .top-socials a:hover { color:var(--sky-light); }
+
+    /* ---- NAVBAR ---- */
+    .main-nav { background:var(--white); box-shadow:0 2px 20px rgba(26,31,110,.08); position:sticky; top:0; z-index:1050; transition:all var(--tr); }
+    .main-nav.scrolled { box-shadow:0 4px 30px rgba(26,31,110,.15); }
+    .navbar-brand .brand-name { font-size:1.2rem; font-weight:900; color:var(--navy); line-height:1.1; }
+    .navbar-brand .brand-sub { font-size:.72rem; font-weight:700; color:var(--sky); letter-spacing:.04em; }
+    .navbar-brand .brand-tag { font-size:.6rem; color:var(--gray); font-weight:400; }
+    .logo-svg { width:54px; height:54px; }
+    .nav-link { font-weight:700; font-size:.8rem; letter-spacing:.04em; color:var(--dark-text) !important; padding:1.1rem .9rem !important; text-transform:uppercase; position:relative; transition:color var(--tr); }
+    .nav-link::after { content:''; position:absolute; bottom:0; left:50%; right:50%; height:3px; background:var(--sky); border-radius:2px 2px 0 0; transition:left var(--tr),right var(--tr); }
+    .nav-link:hover,.nav-item.active .nav-link { color:var(--sky) !important; }
+    .nav-link:hover::after,.nav-item.active .nav-link::after { left:.9rem; right:.9rem; }
+    .nav-link .caret { font-size:.62rem; margin-left:3px; vertical-align:middle; display:inline-block; transition:transform var(--tr); }
+    .dropdown:hover .caret,.dropdown.show .caret { transform:rotate(180deg); }
+    .btn-apply-nav { background:linear-gradient(135deg,var(--orange),var(--orange-light)); color:var(--white) !important; border-radius:50px; padding:.5rem 1.4rem !important; font-weight:800; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; box-shadow:0 4px 16px rgba(245,124,0,.35); transition:all var(--tr); }
+    .btn-apply-nav:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(245,124,0,.45); }
+    .btn-apply-nav::after { display:none !important; }
+
+    /* ---- MEGA / DROPDOWN ---- */
+    .dropdown-menu { border:none; border-top:3px solid var(--sky); border-radius:0 0 var(--radius) var(--radius); box-shadow:var(--shadow-hover); padding:1.5rem; min-width:220px; animation:dropFade .2s ease; }
+    @keyframes dropFade { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .mega-menu { width:760px; left:50% !important; transform:translateX(-50%) !important; padding:2rem; }
+    .mega-col-title { font-size:.7rem; font-weight:800; color:var(--navy); letter-spacing:.12em; text-transform:uppercase; border-bottom:2px solid var(--sky-pale); padding-bottom:.5rem; margin-bottom:.8rem; }
+    .dropdown-item { font-size:.82rem; font-weight:500; color:#444; padding:.42rem .7rem; border-radius:6px; transition:all var(--tr); }
+    .dropdown-item:hover { background:var(--sky-pale); color:var(--navy); padding-left:1.1rem; }
+    .country-item { display:flex; align-items:center; gap:10px; padding:.45rem .7rem; border-radius:8px; font-size:.82rem; font-weight:600; color:#444; text-decoration:none; transition:all var(--tr); }
+    .country-item:hover { background:var(--sky-pale); color:var(--navy); transform:translateX(4px); }
+    .flag-e { font-size:1.35rem; }
+    .dropdown-submenu { position:relative; }
+    .dropdown-submenu>.dropdown-menu { top:0; left:100%; border-top-color:var(--orange); display:none; min-width:180px; }
+    .dropdown-submenu:hover>.dropdown-menu { display:block; }
+
+    /* ---- HERO SLIDER ---- */
+    .hero-wrap { position:relative; }
+    .hero-swiper { width:100%; height:92vh; min-height:560px; }
+    .hero-slide { position:relative; display:flex; align-items:center; height:100%; overflow:hidden; }
+    .hero-bg { position:absolute; inset:0; background-size:cover; background-position:center; transition:transform 7s ease; }
+    .swiper-slide-active .hero-bg { transform:scale(1.07); }
+    .hero-overlay { position:absolute; inset:0; background:linear-gradient(105deg,rgba(26,31,110,.90) 0%,rgba(26,31,110,.55) 55%,rgba(33,150,211,.18) 100%); }
+    .hero-content { position:relative; z-index:2; padding-bottom:2rem; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:8px; background:rgba(245,124,0,.18); border:1px solid rgba(245,124,0,.5); color:var(--orange-light); font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:.35rem 1rem; border-radius:50px; margin-bottom:1.2rem; opacity:0; transform:translateY(20px); }
+    .swiper-slide-active .hero-eyebrow { animation:su .5s .1s forwards; }
+    .hero-title { font-size:clamp(2rem,5vw,3.9rem); font-weight:900; color:var(--white); line-height:1.1; margin-bottom:1.2rem; opacity:0; transform:translateY(30px); }
+    .swiper-slide-active .hero-title { animation:su .6s .3s forwards; }
+    .hero-title span { color:var(--sky-light); }
+    .hero-sub { font-size:clamp(.9rem,2vw,1.1rem); color:rgba(255,255,255,.82); font-weight:400; max-width:560px; line-height:1.7; margin-bottom:2rem; opacity:0; transform:translateY(30px); }
+    .swiper-slide-active .hero-sub { animation:su .6s .5s forwards; }
+    .hero-btns { opacity:0; transform:translateY(30px); }
+    .swiper-slide-active .hero-btns { animation:su .6s .7s forwards; }
+    @keyframes su { to{opacity:1;transform:translateY(0)} }
+    .btn-hp { background:linear-gradient(135deg,var(--orange),var(--orange-light)); color:var(--white); border:none; padding:.8rem 2rem; border-radius:50px; font-weight:700; font-size:.9rem; letter-spacing:.03em; text-decoration:none; box-shadow:0 6px 24px rgba(245,124,0,.4); transition:all var(--tr); display:inline-flex; align-items:center; gap:8px; }
+    .btn-hp:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(245,124,0,.5); color:#fff; }
+    .btn-ho { background:transparent; color:var(--white); border:2px solid rgba(255,255,255,.6); padding:.78rem 2rem; border-radius:50px; font-weight:600; font-size:.9rem; text-decoration:none; transition:all var(--tr); display:inline-flex; align-items:center; gap:8px; }
+    .btn-ho:hover { background:rgba(255,255,255,.15); border-color:#fff; color:#fff; transform:translateY(-3px); }
+    .swiper-button-next,.swiper-button-prev { width:48px; height:48px; background:rgba(255,255,255,.18); border:2px solid rgba(255,255,255,.4); border-radius:50%; transition:all var(--tr); }
+    .swiper-button-next:hover,.swiper-button-prev:hover { background:var(--sky); border-color:var(--sky); }
+    .swiper-button-next::after,.swiper-button-prev::after { font-size:.85rem; color:#fff; font-weight:900; }
+    .swiper-pagination-bullet { background:rgba(255,255,255,.5); opacity:1; width:10px; height:10px; transition:all var(--tr); }
+    .swiper-pagination-bullet-active { background:var(--orange); width:28px; border-radius:5px; }
+
+    /* ---- STATS BAR ---- */
+    .hero-stats { background:rgba(255,255,255,.97); backdrop-filter:blur(10px); box-shadow:0 -4px 30px rgba(26,31,110,.1); }
+    .stat-item { padding:1.2rem 1rem; text-align:center; border-right:1px solid var(--border); transition:all var(--tr); }
+    .stat-item:last-child { border-right:none; }
+    .stat-item:hover { background:var(--sky-pale); }
+    .stat-num { font-size:2rem; font-weight:900; color:var(--navy); line-height:1; }
+    .stat-num span { color:var(--orange); }
+    .stat-label { font-size:.7rem; color:var(--gray); font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin-top:3px; }
+
+    /* ---- MARQUEE ---- */
+    .marquee-strip { background:var(--navy); padding:12px 0; overflow:hidden; white-space:nowrap; }
+    .marquee-inner { display:inline-block; animation:mq 32s linear infinite; }
+    .marquee-item { display:inline-flex; align-items:center; gap:10px; color:rgba(255,255,255,.75); font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin:0 2rem; }
+    .marquee-item i { color:var(--orange-light); }
+    @keyframes mq { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* ---- SECTION HELPERS ---- */
+    .s-eyebrow { font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--sky); margin-bottom:.4rem; display:block; }
+    .s-title { font-size:clamp(1.6rem,3vw,2.4rem); font-weight:800; color:var(--navy); line-height:1.2; }
+    .s-title span { color:var(--sky); }
+    .s-line { width:50px; height:4px; background:linear-gradient(90deg,var(--sky),var(--orange)); border-radius:2px; margin:1rem 0 1.5rem; }
+    .s-line.c { margin:1rem auto 1.5rem; }
+
+    /* ---- WHY ---- */
+    .why-section { padding:90px 0; background:var(--light-bg); }
+    .why-card { background:var(--white); border-radius:var(--radius-lg); padding:2rem 1.5rem; text-align:center; box-shadow:var(--shadow); transition:all var(--tr); border-bottom:4px solid transparent; height:100%; }
+    .why-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-hover); border-bottom-color:var(--sky); }
+    .why-icon { width:72px; height:72px; background:linear-gradient(135deg,var(--sky-pale),#c8e6f7); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem; font-size:1.8rem; color:var(--sky); transition:all var(--tr); }
+    .why-card:hover .why-icon { background:linear-gradient(135deg,var(--navy),var(--sky)); color:#fff; }
+    .why-card h5 { font-size:.95rem; font-weight:700; color:var(--navy); margin-bottom:.6rem; }
+    .why-card p { font-size:.8rem; color:var(--gray); line-height:1.6; }
+
+    /* ---- MISSION ---- */
+    .mission-section { padding:80px 0; }
+    .mission-card { border-radius:var(--radius-lg); padding:2.5rem; height:100%; position:relative; overflow:hidden; }
+    .mission-card.blue { background:linear-gradient(135deg,var(--navy),var(--sky)); color:#fff; }
+    .mission-card.orange { background:linear-gradient(135deg,var(--orange),var(--orange-light)); color:#fff; }
+    .mission-card.light { background:var(--light-bg); border:1.5px solid var(--border); }
+    .mission-card h4 { font-weight:800; font-size:1.15rem; margin-bottom:1rem; }
+    .mission-card p { font-size:.84rem; line-height:1.7; opacity:.9; }
+    .bg-icon { position:absolute; right:-20px; bottom:-20px; font-size:8rem; opacity:.07; }
+
+    /* ---- COUNTRIES ---- */
+    .countries-section { padding:90px 0; }
+    .country-card { position:relative; border-radius:var(--radius-lg); overflow:hidden; aspect-ratio:4/3; cursor:pointer; transition:all var(--tr); text-decoration:none; display:block; }
+    .country-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+    .c-bg { width:100%; height:100%; background-size:cover; background-position:center; transition:transform .5s ease; }
+    .country-card:hover .c-bg { transform:scale(1.08); }
+    .c-ov { position:absolute; inset:0; background:linear-gradient(0deg,rgba(26,31,110,.85) 0%,rgba(26,31,110,.08) 60%); transition:all var(--tr); }
+    .country-card:hover .c-ov { background:linear-gradient(0deg,rgba(26,31,110,.93) 0%,rgba(26,31,110,.3) 60%); }
+    .c-body { position:absolute; bottom:0; left:0; right:0; padding:1.2rem; }
+    .c-flag { font-size:2.2rem; display:block; margin-bottom:.3rem; }
+    .c-name { font-size:1rem; font-weight:800; color:#fff; text-transform:uppercase; letter-spacing:.06em; }
+    .c-count { font-size:.72rem; color:rgba(255,255,255,.7); font-weight:500; }
+    .c-arrow { position:absolute; top:1rem; right:1rem; background:rgba(255,255,255,.15); color:#fff; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.9rem; opacity:0; transform:translateX(-10px); transition:all var(--tr); }
+    .country-card:hover .c-arrow { opacity:1; transform:translateX(0); }
+
+    /* ---- PROGRAMMES ---- */
+    .courses-section { padding:90px 0; background:var(--light-bg); }
+    .prog-card { background:var(--white); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow); transition:all var(--tr); height:100%; border:1.5px solid transparent; }
+    .prog-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); border-color:var(--sky); }
+    .prog-head { padding:1.5rem; color:#fff; }
+    .prog-head i { font-size:2rem; margin-bottom:.5rem; display:block; }
+    .prog-head h5 { font-weight:800; font-size:1rem; }
+    .prog-body { padding:1.2rem 1.5rem; }
+    .prog-body p { font-size:.82rem; color:var(--gray); line-height:1.6; }
+    .prog-foot { padding:.8rem 1.5rem; border-top:1px solid var(--border); }
+    .course-pill { display:inline-flex; align-items:center; gap:8px; background:var(--white); border:1.5px solid var(--border); border-radius:50px; padding:.6rem 1.2rem; font-size:.82rem; font-weight:600; color:#444; text-decoration:none; transition:all var(--tr); }
+    .course-pill:hover { background:var(--navy); color:var(--white); border-color:var(--navy); transform:translateY(-3px); box-shadow:0 6px 20px rgba(26,31,110,.2); }
+    .course-pill i { color:var(--sky); transition:color var(--tr); }
+    .course-pill:hover i { color:var(--orange-light); }
+
+    /* ---- SERVICES ---- */
+    .services-section { padding:90px 0; }
+    .svc-card { background:var(--white); border-radius:var(--radius-lg); padding:2rem; height:100%; box-shadow:var(--shadow); transition:all var(--tr); position:relative; overflow:hidden; }
+    .svc-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--sky),var(--navy)); transform:scaleX(0); transform-origin:left; transition:transform var(--tr); }
+    .svc-card:hover::before { transform:scaleX(1); }
+    .svc-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+    .svc-icon { width:60px; height:60px; border-radius:var(--radius); background:var(--sky-pale); display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:var(--sky); margin-bottom:1.2rem; transition:all var(--tr); }
+    .svc-card:hover .svc-icon { background:var(--navy); color:#fff; }
+    .svc-card h5 { font-weight:700; font-size:.95rem; color:var(--navy); margin-bottom:.6rem; }
+    .svc-card p { font-size:.82rem; color:var(--gray); line-height:1.6; }
+
+    /* ---- PROCESS ---- */
+    .process-section { padding:90px 0; background:var(--light-bg); }
+    .proc-step { text-align:center; position:relative; }
+    .proc-step::after { content:''; position:absolute; top:36px; right:-50%; width:100%; height:2px; background:linear-gradient(90deg,var(--sky),var(--border)); z-index:0; }
+    .proc-step:last-child::after { display:none; }
+    .proc-num { width:72px; height:72px; background:linear-gradient(135deg,var(--navy),var(--sky)); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:900; margin:0 auto 1rem; position:relative; z-index:1; box-shadow:0 6px 20px rgba(33,150,211,.35); }
+    .proc-step h6 { font-weight:700; font-size:.9rem; color:var(--navy); margin-bottom:.4rem; }
+    .proc-step p { font-size:.78rem; color:var(--gray); line-height:1.5; }
+
+    /* ---- TESTIMONIALS ---- */
+    .testi-section { padding:90px 0; background:linear-gradient(135deg,var(--navy-dark),var(--navy),#1b4f82); position:relative; overflow:hidden; }
+    .testi-section::before { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:rgba(33,150,211,.06); top:-200px; right:-200px; }
+    .testi-section .s-title { color:#fff; }
+    .testi-section .s-eyebrow { color:var(--orange-light); }
+    .t-card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(8px); border-radius:var(--radius-lg); padding:2rem; height:100%; transition:all var(--tr); }
+    .t-card:hover { background:rgba(255,255,255,.12); transform:translateY(-4px); }
+    .t-stars { color:var(--orange-light); margin-bottom:.8rem; font-size:.9rem; }
+    .t-text { font-size:.84rem; color:rgba(255,255,255,.85); line-height:1.7; font-style:italic; margin-bottom:1.2rem; }
+    .t-avatar { width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,var(--sky),var(--orange)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:1.1rem; flex-shrink:0; }
+    .t-name { font-weight:700; color:#fff; font-size:.9rem; }
+    .t-loc { font-size:.75rem; color:rgba(255,255,255,.5); }
+
+    /* ---- UNI LOGOS ---- */
+    .unis-section { padding:60px 0; background:var(--white); }
+    .uni-logo { background:var(--white); border:1.5px solid var(--border); border-radius:var(--radius); padding:1rem; text-align:center; box-shadow:0 2px 12px rgba(26,31,110,.05); transition:all var(--tr); height:70px; display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--navy); font-size:.76rem; letter-spacing:.03em; }
+    .uni-logo:hover { box-shadow:var(--shadow); transform:translateY(-3px); color:var(--sky); border-color:var(--sky); }
+
+    /* ---- CTA BANNER ---- */
+    .cta-section { padding:80px 0; background:linear-gradient(135deg,var(--orange),var(--orange-light)); position:relative; overflow:hidden; }
+    .cta-section::before { content:''; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='10' fill='white' fill-opacity='0.06'/%3E%3C/svg%3E"); }
+    .cta-section h2 { font-size:clamp(1.6rem,3.5vw,2.6rem); font-weight:900; color:#fff; }
+    .cta-section p { color:rgba(255,255,255,.85); font-size:.95rem; }
+    .btn-cta-w { background:#fff; color:var(--orange); border:none; padding:.85rem 2.2rem; border-radius:50px; font-weight:800; font-size:.9rem; text-decoration:none; box-shadow:0 6px 24px rgba(0,0,0,.15); transition:all var(--tr); display:inline-flex; align-items:center; gap:8px; }
+    .btn-cta-w:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(0,0,0,.2); color:var(--navy); }
+
+    /* ---- BLOG ---- */
+    .blog-section { padding:90px 0; background:var(--light-bg); }
+    .blog-card { border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow); transition:all var(--tr); height:100%; background:var(--white); border:1.5px solid transparent; }
+    .blog-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); border-color:var(--sky); }
+    .blog-img-wrap { height:200px; overflow:hidden; position:relative; }
+    .blog-img-wrap .b-cover { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:3.5rem; color:rgba(255,255,255,.25); }
+    .blog-cat-badge { position:absolute; top:12px; left:12px; background:var(--navy); color:#fff; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:.3rem .8rem; border-radius:50px; }
+    .blog-body { padding:1.4rem; }
+    .blog-date { font-size:.72rem; color:var(--gray); margin-bottom:.5rem; }
+    .blog-title { font-size:.95rem; font-weight:700; color:var(--navy); margin-bottom:.6rem; line-height:1.4; }
+    .blog-exc { font-size:.8rem; color:var(--gray); line-height:1.6; }
+    .blog-link { font-size:.8rem; font-weight:700; color:var(--sky); text-decoration:none; transition:all var(--tr); display:inline-flex; align-items:center; gap:5px; margin-top:.8rem; }
+    .blog-link:hover { color:var(--navy); gap:10px; }
+
+    /* ---- CONTACT ---- */
+    .contact-section { padding:90px 0; }
+    .contact-form-card { background:var(--white); border-radius:var(--radius-lg); box-shadow:var(--shadow-hover); padding:2.5rem; }
+    .contact-info-card { background:linear-gradient(135deg,var(--navy),var(--navy-light)); border-radius:var(--radius-lg); padding:2.5rem; color:#fff; height:100%; }
+    .ci-item { display:flex; gap:1rem; margin-bottom:1.5rem; }
+    .ci-icon { width:44px; height:44px; flex-shrink:0; background:rgba(255,255,255,.12); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--sky-light); font-size:1.1rem; }
+    .ci-label { font-size:.7rem; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:.08em; }
+    .ci-val { font-size:.9rem; font-weight:600; color:#fff; }
+    .form-control,.form-select { border:1.5px solid var(--border); border-radius:var(--radius); font-family:'Montserrat',sans-serif; font-size:.85rem; padding:.75rem 1rem; transition:all var(--tr); }
+    .form-control:focus,.form-select:focus { border-color:var(--sky); box-shadow:0 0 0 .2rem rgba(33,150,211,.15); }
+    .form-label { font-size:.8rem; font-weight:600; color:var(--navy); margin-bottom:.4rem; }
+    .btn-submit { background:linear-gradient(135deg,var(--navy),var(--sky)); color:#fff; border:none; padding:.85rem 2.5rem; border-radius:50px; font-weight:700; font-size:.9rem; font-family:'Montserrat',sans-serif; transition:all var(--tr); width:100%; cursor:pointer; }
+    .btn-submit:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(26,31,110,.3); }
+
+    /* ---- FOOTER ---- */
+    .footer { background:var(--navy-dark); color:rgba(255,255,255,.6); padding:70px 0 0; }
+    .f-brand p { font-size:.82rem; line-height:1.7; color:rgba(255,255,255,.5); margin-top:1rem; }
+    .f-socials a { width:38px; height:38px; background:rgba(255,255,255,.08); border-radius:8px; display:inline-flex; align-items:center; justify-content:center; color:rgba(255,255,255,.6); font-size:1rem; text-decoration:none; transition:all var(--tr); margin-right:6px; }
+    .f-socials a:hover { background:var(--sky); color:#fff; transform:translateY(-3px); }
+    .f-heading { font-size:.78rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#fff; margin-bottom:1.2rem; padding-bottom:.6rem; border-bottom:2px solid rgba(255,255,255,.08); }
+    .f-links { list-style:none; padding:0; }
+    .f-links li { margin-bottom:.5rem; }
+    .f-links a { font-size:.82rem; color:rgba(255,255,255,.5); text-decoration:none; transition:all var(--tr); display:flex; align-items:center; gap:6px; }
+    .f-links a::before { content:'›'; color:var(--sky); font-weight:800; font-size:1rem; }
+    .f-links a:hover { color:var(--sky-light); padding-left:4px; }
+    .f-bottom { background:rgba(0,0,0,.2); padding:1.2rem 0; margin-top:3rem; font-size:.78rem; color:rgba(255,255,255,.3); }
+    .f-bottom a { color:var(--sky-light); text-decoration:none; }
+
+    /* ---- FLOATING BUTTONS ---- */
+    .wa-btn { position:fixed; bottom:28px; right:28px; width:58px; height:58px; background:#25d366; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.8rem; text-decoration:none; box-shadow:0 4px 20px rgba(37,211,102,.4); z-index:9999; transition:all var(--tr); animation:pulseWa 2s infinite; }
+    .wa-btn:hover { transform:scale(1.1); color:#fff; animation:none; box-shadow:0 8px 32px rgba(37,211,102,.55); }
+    @keyframes pulseWa { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)} 50%{box-shadow:0 4px 40px rgba(37,211,102,.7)} }
+    .btt { position:fixed; bottom:96px; right:28px; width:44px; height:44px; background:var(--navy); color:#fff; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; text-decoration:none; z-index:9999; opacity:0; pointer-events:none; transition:all var(--tr); border:none; cursor:pointer; }
+    .btt.show { opacity:1; pointer-events:all; }
+    .btt:hover { background:var(--sky); transform:translateY(-3px); color:#fff; }
+
+    /* ---- SCROLL REVEAL ---- */
+    .rv { opacity:0; transform:translateY(28px); transition:opacity .65s ease,transform .65s ease; }
+    .rv.vis { opacity:1; transform:translateY(0); }
+    .rl { opacity:0; transform:translateX(-28px); transition:opacity .65s ease,transform .65s ease; }
+    .rl.vis { opacity:1; transform:translateX(0); }
+    .rr { opacity:0; transform:translateX(28px); transition:opacity .65s ease,transform .65s ease; }
+    .rr.vis { opacity:1; transform:translateX(0); }
+
+    /* ---- RESPONSIVE ---- */
+    @media(max-width:991px) {
+      .hero-swiper { height:72vh; }
+      .mega-menu { width:100%; transform:none !important; left:0 !important; }
+      .proc-step::after { display:none; }
+      .stat-item { border-right:none; border-bottom:1px solid var(--border); }
+      .stat-item:last-child { border-bottom:none; }
+    }
+    @media(max-width:575px) {
+      .hero-swiper { height:86vh; }
+      .hero-btns { flex-direction:column; gap:.8rem !important; }
+      .hero-btns a { justify-content:center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar d-none d-md-block">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <span class="me-3"><i class="bi bi-telephone-fill me-1"></i><a href="tel:+8801700000000">+880 1700-000000</a></span>
+        <span class="me-3"><i class="bi bi-envelope-fill me-1"></i><a href="mailto:info@maryamglobal.com">info@maryamglobal.com</a></span>
+        <span><i class="bi bi-clock-fill me-1"></i>Mon–Sat: 9AM – 6PM</span>
+      </div>
+      <div class="col-md-4 text-end">
+        <span class="top-socials">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg main-nav" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#">
+      <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="60" r="34" fill="#2196d3"/>
+        <path d="M50 26 Q62 42 62 60 Q62 78 50 94 Q38 78 38 60 Q38 42 50 26Z" fill="white" opacity="0.22"/>
+        <path d="M16 60 Q34 52 50 52 Q66 52 84 60" stroke="white" stroke-width="2" fill="none" opacity="0.45"/>
+        <path d="M20 46 Q50 40 80 46" stroke="white" stroke-width="1.5" fill="none" opacity="0.35"/>
+        <path d="M20 74 Q50 80 80 74" stroke="white" stroke-width="1.5" fill="none" opacity="0.35"/>
+        <polygon points="50,12 20,26 50,34 80,26" fill="#1a1f6e"/>
+        <rect x="24" y="26" width="52" height="8" rx="2" fill="#1a1f6e"/>
+        <rect x="75" y="26" width="3" height="14" fill="#1a1f6e"/>
+        <circle cx="77" cy="42" r="3" fill="#1a1f6e"/>
+        <polygon points="60,50 78,40 68,60" fill="#f57c00"/>
+        <polygon points="60,50 68,60 63,63" fill="#bf5a00"/>
+      </svg>
+      <div>
+        <div class="brand-name">MARYAM</div>
+        <div class="brand-sub">Global Consultancy</div>
+        <div class="brand-tag">Trusted Path to Study Abroad</div>
+      </div>
+    </a>
+
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto align-items-lg-center">
+
+        <li class="nav-item active"><a class="nav-link" href="#">Home</a></li>
+
+        <!-- Countries Mega Menu -->
+        <li class="nav-item dropdown">
+          <a class="nav-link" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+            Countries <i class="bi bi-chevron-down caret"></i>
+          </a>
+          <div class="dropdown-menu mega-menu">
+            <div class="row g-3">
+              <div class="col-12"><div class="mega-col-title"><i class="bi bi-globe2 me-2"></i>Study Destinations</div></div>
+              <div class="col-6 col-md-4">
+                <a href="#" class="country-item"><span class="flag-e">🇬🇧</span>United Kingdom</a>
+                <a href="#" class="country-item"><span class="flag-e">🇺🇸</span>United States</a>
+                <a href="#" class="country-item"><span class="flag-e">🇨🇦</span>Canada</a>
+                <a href="#" class="country-item"><span class="flag-e">🇦🇺</span>Australia</a>
+              </div>
+              <div class="col-6 col-md-4">
+                <a href="#" class="country-item"><span class="flag-e">🇩🇪</span>Germany</a>
+                <a href="#" class="country-item"><span class="flag-e">🇫🇷</span>France</a>
+                <a href="#" class="country-item"><span class="flag-e">🇳🇱</span>Netherlands</a>
+                <a href="#" class="country-item"><span class="flag-e">🇮🇪</span>Ireland</a>
+              </div>
+              <div class="col-6 col-md-4">
+                <a href="#" class="country-item"><span class="flag-e">🇦🇪</span>UAE</a>
+                <a href="#" class="country-item"><span class="flag-e">🇭🇰</span>Hong Kong</a>
+                <a href="#" class="country-item"><span class="flag-e">🇪🇸</span>Spain</a>
+                <a href="#" class="country-item"><span class="flag-e">🌍</span>More Countries</a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Courses Mega Menu -->
+        <li class="nav-item dropdown">
+          <a class="nav-link" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+            Courses <i class="bi bi-chevron-down caret"></i>
+          </a>
+          <div class="dropdown-menu mega-menu">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="mega-col-title"><i class="bi bi-mortarboard me-2"></i>Programmes</div>
+                <a href="#" class="dropdown-item">Foundation</a>
+                <a href="#" class="dropdown-item">Undergraduate (BSc / BA)</a>
+                <a href="#" class="dropdown-item">Postgraduate (MSc / MA)</a>
+                <a href="#" class="dropdown-item">MBA & Business</a>
+                <a href="#" class="dropdown-item">PhD & Research</a>
+                <a href="#" class="dropdown-item">Diploma & HND</a>
+                <a href="#" class="dropdown-item">Distance Learning</a>
+              </div>
+              <div class="col-md-6">
+                <div class="mega-col-title"><i class="bi bi-stars me-2"></i>Top Subjects</div>
+                <a href="#" class="dropdown-item">Computer Science & AI</a>
+                <a href="#" class="dropdown-item">Data Science & Analytics</a>
+                <a href="#" class="dropdown-item">Nursing & Healthcare</a>
+                <a href="#" class="dropdown-item">Engineering</a>
+                <a href="#" class="dropdown-item">Business & Finance</a>
+                <a href="#" class="dropdown-item">Law</a>
+                <a href="#" class="dropdown-item">Medicine & Health</a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Universities -->
+        <li class="nav-item dropdown">
+          <a class="nav-link" href="#" data-bs-toggle="dropdown">Universities <i class="bi bi-chevron-down caret"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#" class="dropdown-item">Global Universities</a></li>
+            <li><a href="#" class="dropdown-item">🇬🇧 Top UK Universities</a></li>
+            <li><a href="#" class="dropdown-item">🇺🇸 USA & Canada</a></li>
+            <li><a href="#" class="dropdown-item">🇦🇺 Australia</a></li>
+            <li><a href="#" class="dropdown-item">🌍 Europe</a></li>
+          </ul>
+        </li>
+
+        <!-- About -->
+        <li class="nav-item dropdown">
+          <a class="nav-link" href="#" data-bs-toggle="dropdown">About Us <i class="bi bi-chevron-down caret"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#" class="dropdown-item">About Maryam Global</a></li>
+            <li><a href="#" class="dropdown-item">Our Team</a></li>
+            <li class="dropdown-submenu">
+              <a href="#" class="dropdown-item d-flex justify-content-between align-items-center">Services <i class="bi bi-chevron-right" style="font-size:.7rem"></i></a>
+              <ul class="dropdown-menu">
+                <li><a href="#" class="dropdown-item">For Students</a></li>
+                <li><a href="#" class="dropdown-item">For Institutions</a></li>
+              </ul>
+            </li>
+            <li><a href="#" class="dropdown-item">Resources & FAQ</a></li>
+            <li><a href="#" class="dropdown-item">Blogs & News</a></li>
+          </ul>
+        </li>
+
+        <!-- Contact -->
+        <li class="nav-item dropdown">
+          <a class="nav-link" href="#" data-bs-toggle="dropdown">Contact <i class="bi bi-chevron-down caret"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#contact" class="dropdown-item">Contact Us</a></li>
+            <li><a href="#" class="dropdown-item">Our Offices</a></li>
+            <li><a href="#contact" class="dropdown-item">Free Counselling</a></li>
+            <li><a href="#" class="dropdown-item">Careers</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <a href="#contact" class="btn-apply-nav nav-link ms-lg-3">
+        <i class="bi bi-send-fill me-1"></i>Apply Now
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SLIDER -->
+<section class="hero-wrap">
+  <div class="swiper hero-swiper">
+    <div class="swiper-wrapper">
+
+      <!-- Slide 1 -->
+      <div class="swiper-slide hero-slide">
+        <div class="hero-bg" style="background:linear-gradient(115deg,#0d1b6e 0%,#1a237e 45%,#1565c0 75%,#2196d3 100%);"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <div class="row">
+            <div class="col-lg-7 col-xl-6">
+              <span class="hero-eyebrow"><i class="bi bi-star-fill"></i>Bangladesh's Most Trusted Consultancy</span>
+              <h1 class="hero-title">Your Dream University<br><span>Starts Here</span></h1>
+              <p class="hero-sub">Expert guidance to study in UK, USA, Canada, Australia & Europe. Free counselling with 98% visa success rate since 2015.</p>
+              <div class="hero-btns d-flex flex-wrap gap-3">
+                <a href="#contact" class="btn-hp"><i class="bi bi-send-fill"></i>Book Free Counselling</a>
+                <a href="#countries" class="btn-ho"><i class="bi bi-globe2"></i>Explore Destinations</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="swiper-slide hero-slide">
+        <div class="hero-bg" style="background:linear-gradient(115deg,#1a1f6e 0%,#0d3b6e 40%,#1b5e20 100%);"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <div class="row">
+            <div class="col-lg-7 col-xl-6">
+              <span class="hero-eyebrow"><i class="bi bi-building-fill"></i>500+ Partner Universities</span>
+              <h1 class="hero-title">Unlock <span>World-Class</span><br>Education</h1>
+              <p class="hero-sub">Access 500+ top-ranked universities across 11 countries. Full scholarship guidance, IELTS preparation & visa support included.</p>
+              <div class="hero-btns d-flex flex-wrap gap-3">
+                <a href="#universities" class="btn-hp"><i class="bi bi-mortarboard-fill"></i>Browse Universities</a>
+                <a href="#courses" class="btn-ho"><i class="bi bi-book-fill"></i>View Courses</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide hero-slide">
+        <div class="hero-bg" style="background:linear-gradient(115deg,#4a148c 0%,#1a1f6e 40%,#2196d3 100%);"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <div class="row">
+            <div class="col-lg-7 col-xl-6">
+              <span class="hero-eyebrow"><i class="bi bi-award-fill"></i>98% Visa Success Rate</span>
+              <h1 class="hero-title">From <span>Bangladesh</span><br>to the World ✈️</h1>
+              <p class="hero-sub">10,000+ Bangladeshi students have achieved their international education dreams with Maryam Global. You're next!</p>
+              <div class="hero-btns d-flex flex-wrap gap-3">
+                <a href="#contact" class="btn-hp"><i class="bi bi-telephone-fill"></i>Talk to an Advisor</a>
+                <a href="#process" class="btn-ho"><i class="bi bi-list-check"></i>How It Works</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="hero-stats">
+    <div class="container">
+      <div class="row g-0">
+        <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num" id="s1">0<span>+</span></div><div class="stat-label">Students Placed</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num" id="s2">0<span>+</span></div><div class="stat-label">Partner Universities</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num" id="s3">0<span>%</span></div><div class="stat-label">Visa Success Rate</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num" id="s4">0<span>+</span></div><div class="stat-label">Study Destinations</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marq">
+    <span class="marquee-item"><i class="bi bi-check-circle-fill"></i>Free Counselling</span>
+    <span class="marquee-item"><i class="bi bi-mortarboard-fill"></i>500+ Universities</span>
+    <span class="marquee-item"><i class="bi bi-globe2"></i>11+ Destinations</span>
+    <span class="marquee-item"><i class="bi bi-award-fill"></i>98% Visa Success</span>
+    <span class="marquee-item"><i class="bi bi-people-fill"></i>10,000+ Students</span>
+    <span class="marquee-item"><i class="bi bi-shield-check-fill"></i>Certified Consultants</span>
+    <span class="marquee-item"><i class="bi bi-currency-dollar"></i>Scholarship Guidance</span>
+    <span class="marquee-item"><i class="bi bi-check-circle-fill"></i>Free Counselling</span>
+    <span class="marquee-item"><i class="bi bi-mortarboard-fill"></i>500+ Universities</span>
+    <span class="marquee-item"><i class="bi bi-globe2"></i>11+ Destinations</span>
+    <span class="marquee-item"><i class="bi bi-award-fill"></i>98% Visa Success</span>
+    <span class="marquee-item"><i class="bi bi-people-fill"></i>10,000+ Students</span>
+    <span class="marquee-item"><i class="bi bi-shield-check-fill"></i>Certified Consultants</span>
+    <span class="marquee-item"><i class="bi bi-currency-dollar"></i>Scholarship Guidance</span>
+  </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section" id="why">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-5 rv">
+      <div class="col-lg-7">
+        <span class="s-eyebrow">Why Maryam Global</span>
+        <h2 class="s-title">Why <span>10,000+ Students</span> Trust Us</h2>
+        <div class="s-line c"></div>
+        <p class="text-muted" style="font-size:.88rem;line-height:1.7">We provide complete end-to-end support — from choosing the right course to landing your visa — making your study abroad dream a reality.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.05s"><div class="why-card"><div class="why-icon"><i class="bi bi-shield-fill-check"></i></div><h5>98% Visa Success</h5><p>Industry-leading visa approval rate backed by expert documentation support.</p></div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.1s"><div class="why-card"><div class="why-icon"><i class="bi bi-chat-dots-fill"></i></div><h5>Free Counselling</h5><p>Expert 1-on-1 sessions to plan your full academic journey abroad.</p></div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.15s"><div class="why-card"><div class="why-icon"><i class="bi bi-building-fill"></i></div><h5>500+ Universities</h5><p>Global university network across 11 top study destinations worldwide.</p></div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.2s"><div class="why-card"><div class="why-icon"><i class="bi bi-currency-dollar"></i></div><h5>Scholarship Help</h5><p>We identify scholarships and funding options tailored to your profile.</p></div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.25s"><div class="why-card"><div class="why-icon"><i class="bi bi-file-earmark-text-fill"></i></div><h5>Full Documentation</h5><p>SOP, LOR, and complete application documents prepared by experts.</p></div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.3s"><div class="why-card"><div class="why-icon"><i class="bi bi-headset"></i></div><h5>24/7 Support</h5><p>Dedicated support team available at every step of your journey.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION / VISION -->
+<section class="mission-section">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-md-4 rl">
+        <div class="mission-card blue h-100">
+          <i class="bi bi-eye-fill fs-2 mb-3 d-block"></i>
+          <h4>Our Vision</h4>
+          <p>To be Bangladesh's most trusted gateway for international education, empowering every student to achieve their global academic aspirations.</p>
+          <i class="bi bi-eye bg-icon"></i>
+        </div>
+      </div>
+      <div class="col-md-4 rv" style="transition-delay:.1s">
+        <div class="mission-card orange h-100">
+          <i class="bi bi-bullseye fs-2 mb-3 d-block"></i>
+          <h4>Our Mission</h4>
+          <p>To provide honest, expert, and personalized guidance so every student can access world-class education abroad without barriers.</p>
+          <i class="bi bi-bullseye bg-icon"></i>
+        </div>
+      </div>
+      <div class="col-md-4 rr">
+        <div class="mission-card light h-100">
+          <i class="bi bi-gem fs-2 mb-3 d-block" style="color:var(--sky)"></i>
+          <h4 style="color:var(--navy)">Our Values</h4>
+          <p style="color:var(--gray)">Integrity, transparency, and a student-first commitment drive everything we do at Maryam Global Consultancy.</p>
+          <i class="bi bi-gem bg-icon" style="color:var(--sky)"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTRIES -->
+<section class="countries-section" id="countries">
+  <div class="container">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-7 rl">
+        <span class="s-eyebrow">Study Destinations</span>
+        <h2 class="s-title">Choose Your <span>Dream Destination</span></h2>
+        <div class="s-line"></div>
+        <p class="text-muted" style="font-size:.88rem">Explore top study destinations trusted by thousands of Bangladeshi students every year.</p>
+      </div>
+      <div class="col-lg-5 text-lg-end rr">
+        <a href="#" class="btn rounded-pill px-4 py-2 fw-bold" style="border:2px solid var(--sky);color:var(--sky);font-size:.82rem">View All Countries <i class="bi bi-arrow-right-circle ms-1"></i></a>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-3 rv" style="transition-delay:.05s"><a href="#" class="country-card"><div class="c-bg" style="background:linear-gradient(135deg,#012169,#C8102E,#012169)"></div><div class="c-ov"></div><div class="c-arrow"><i class="bi bi-arrow-up-right"></i></div><div class="c-body"><span class="c-flag">🇬🇧</span><div class="c-name">United Kingdom</div><div class="c-count">150+ Universities</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3 rv" style="transition-delay:.1s"><a href="#" class="country-card"><div class="c-bg" style="background:linear-gradient(135deg,#002868,#BF0A30,#002868)"></div><div class="c-ov"></div><div class="c-arrow"><i class="bi bi-arrow-up-right"></i></div><div class="c-body"><span class="c-flag">🇺🇸</span><div class="c-name">United States</div><div class="c-count">200+ Universities</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3 rv" style="transition-delay:.15s"><a href="#" class="country-card"><div class="c-bg" style="background:linear-gradient(135deg,#FF0000,#c0392b,#FF0000)"></div><div class="c-ov"></div><div class="c-arrow"><i class="bi bi-arrow-up-right"></i></div><div class="c-body"><span class="c-flag">🇨🇦</span><div class="c-name">Canada</div><div class="c-count">80+ Universities</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3 rv" style="transition-delay:.2s"><a href="#" class="country-card"><div class="c-bg" style="background:linear-gradient(135deg,#00008B,#1565c0,#FFD700)"></div><div class="c-ov"></div><div class="c-arrow"><i class="bi bi-arrow-up-right"></i></div><div class="c-body"><span class="c-flag">🇦🇺</span><div class="c-name">Australia</div><div class="c-count">45+ Universities</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3 rv" style="transition-delay:.25s"><a href="#" class="country-card"><div class="c-bg" style="background:linear-gradient(135deg,#222,#DD0000,#FFCE00)"></div><div class="c-ov"></div><div class="c-arrow"><i class="bi bi-arrow-up-right"></i></div><div class="c-body"><span class="c-flag">🇩🇪</span><div class="c-name">Germany</div><div class="c-count">60+ Universities</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3 rv" style="transition-delay:.3s"><a href="#" class="country-card"><div class="c-bg" style="background:linear-gradient(135deg,#002395,#777,#ED2939)"></div><div class="c-ov"></div><div class="c-arrow"><i class="bi bi-arrow-up-right"></i></div><div class="c-body"><span class="c-flag">🇫🇷</span><div class="c-name">France</div><div class="c-count">40+ Universities</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3 rv" style="transition-delay:.35s"><a href="#" class="country-card"><div class="c-bg" style="background:linear-gradient(135deg,#00732f,#aaa,#ff0000)"></div><div class="c-ov"></div><div class="c-arrow"><i class="bi bi-arrow-up-right"></i></div><div class="c-body"><span class="c-flag">🇦🇪</span><div class="c-name">UAE</div><div class="c-count">30+ Universities</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3 rv" style="transition-delay:.4s"><a href="#" class="country-card"><div class="c-bg" style="background:linear-gradient(135deg,#169b62,#aaa,#ff8200)"></div><div class="c-ov"></div><div class="c-arrow"><i class="bi bi-arrow-up-right"></i></div><div class="c-body"><span class="c-flag">🇮🇪</span><div class="c-name">Ireland</div><div class="c-count">25+ Universities</div></div></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses-section" id="courses">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-5 rv">
+      <div class="col-lg-7">
+        <span class="s-eyebrow">Academic Programmes</span>
+        <h2 class="s-title">Find Your <span>Perfect Course</span></h2>
+        <div class="s-line c"></div>
+      </div>
+    </div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.05s">
+        <div class="prog-card">
+          <div class="prog-head" style="background:linear-gradient(135deg,var(--navy),var(--sky))">
+            <i class="bi bi-mortarboard-fill"></i><h5>Undergraduate</h5>
+          </div>
+          <div class="prog-body"><p>Bachelor's degree programmes across all disciplines at top-ranked universities worldwide. 3–4 year programmes with scholarship options available.</p></div>
+          <div class="prog-foot"><a href="#" class="text-decoration-none fw-bold" style="font-size:.82rem;color:var(--sky)">Explore <i class="bi bi-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.1s">
+        <div class="prog-card">
+          <div class="prog-head" style="background:linear-gradient(135deg,var(--navy),var(--orange))">
+            <i class="bi bi-award-fill"></i><h5>Postgraduate / Masters</h5>
+          </div>
+          <div class="prog-body"><p>MSc, MBA, and MA programmes designed to accelerate your career with world-class research and professional development opportunities.</p></div>
+          <div class="prog-foot"><a href="#" class="text-decoration-none fw-bold" style="font-size:.82rem;color:var(--sky)">Explore <i class="bi bi-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.15s">
+        <div class="prog-card">
+          <div class="prog-head" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)">
+            <i class="bi bi-book-fill"></i><h5>Foundation & Diploma</h5>
+          </div>
+          <div class="prog-body"><p>Build the academic foundations needed to progress into top university degree programmes. Ideal for students starting their international journey.</p></div>
+          <div class="prog-foot"><a href="#" class="text-decoration-none fw-bold" style="font-size:.82rem;color:var(--sky)">Explore <i class="bi bi-arrow-right"></i></a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center text-center rv">
+      <div class="col-12">
+        <h5 class="fw-bold mb-4" style="color:var(--navy);font-size:1rem">Popular Subject Areas</h5>
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+          <a href="#" class="course-pill"><i class="bi bi-cpu-fill"></i>Computer Science</a>
+          <a href="#" class="course-pill"><i class="bi bi-bar-chart-fill"></i>Data Science & AI</a>
+          <a href="#" class="course-pill"><i class="bi bi-heart-pulse-fill"></i>Nursing & Healthcare</a>
+          <a href="#" class="course-pill"><i class="bi bi-gear-fill"></i>Engineering</a>
+          <a href="#" class="course-pill"><i class="bi bi-briefcase-fill"></i>Business & MBA</a>
+          <a href="#" class="course-pill"><i class="bi bi-currency-exchange"></i>Finance & Accounting</a>
+          <a href="#" class="course-pill"><i class="bi bi-shield-lock-fill"></i>Cyber Security</a>
+          <a href="#" class="course-pill"><i class="bi bi-bank2"></i>Law</a>
+          <a href="#" class="course-pill"><i class="bi bi-capsule-pill"></i>Medicine</a>
+          <a href="#" class="course-pill"><i class="bi bi-palette-fill"></i>Art & Design</a>
+          <a href="#" class="course-pill"><i class="bi bi-camera-video-fill"></i>Media & Film</a>
+          <a href="#" class="course-pill"><i class="bi bi-plus-circle-fill"></i>All Subjects</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-5 rv">
+      <div class="col-lg-7">
+        <span class="s-eyebrow">What We Offer</span>
+        <h2 class="s-title">Our <span>Comprehensive</span> Services</h2>
+        <div class="s-line c"></div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.05s"><div class="svc-card"><div class="svc-icon"><i class="bi bi-chat-heart-fill"></i></div><h5>Free Career Counselling</h5><p>Our certified advisors provide personalized guidance to identify the best courses, universities, and countries aligned with your career goals.</p></div></div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.1s"><div class="svc-card"><div class="svc-icon"><i class="bi bi-building-fill-check"></i></div><h5>University Selection</h5><p>We match you with the most suitable universities based on your academic profile, budget, and career aspirations worldwide.</p></div></div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.15s"><div class="svc-card"><div class="svc-icon"><i class="bi bi-file-earmark-text-fill"></i></div><h5>Application Assistance</h5><p>End-to-end application support including SOP writing, LOR guidance, and document preparation for maximum acceptance rates.</p></div></div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.2s"><div class="svc-card"><div class="svc-icon"><i class="bi bi-passport-fill"></i></div><h5>Visa Processing</h5><p>Expert visa consultation and application support with 98% success rate across UK, USA, Canada, Australia, and Europe.</p></div></div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.25s"><div class="svc-card"><div class="svc-icon"><i class="bi bi-currency-dollar"></i></div><h5>Scholarship Guidance</h5><p>We identify and help you apply for scholarships, grants, and financial aid to significantly reduce your study abroad costs.</p></div></div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.3s"><div class="svc-card"><div class="svc-icon"><i class="bi bi-airplane-fill"></i></div><h5>Pre-Departure Support</h5><p>Comprehensive pre-departure briefings covering accommodation, travel, banking, and life abroad to set you up for success.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-5 rv">
+      <div class="col-lg-7">
+        <span class="s-eyebrow">Simple Process</span>
+        <h2 class="s-title">How It <span>Works</span></h2>
+        <div class="s-line c"></div>
+        <p class="text-muted" style="font-size:.88rem">Our streamlined 5-step process takes you from initial consultation to your first day at university.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md rv" style="transition-delay:.05s"><div class="proc-step"><div class="proc-num">1</div><h6>Free Consultation</h6><p>Book a free session with our certified advisors to discuss your academic goals.</p></div></div>
+      <div class="col-6 col-md rv" style="transition-delay:.12s"><div class="proc-step"><div class="proc-num">2</div><h6>Course Selection</h6><p>Choose the best course and university that perfectly matches your profile.</p></div></div>
+      <div class="col-6 col-md rv" style="transition-delay:.2s"><div class="proc-step"><div class="proc-num">3</div><h6>Application</h6><p>We prepare and submit your complete application with all required documents.</p></div></div>
+      <div class="col-6 col-md rv" style="transition-delay:.28s"><div class="proc-step"><div class="proc-num">4</div><h6>Visa & Finance</h6><p>Our visa experts handle your student visa application and scholarship funding.</p></div></div>
+      <div class="col-12 col-md rv" style="transition-delay:.36s"><div class="proc-step"><div class="proc-num">5</div><h6>Fly Abroad! ✈️</h6><p>Pre-departure briefing and you're fully prepared to start your global adventure.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIVERSITIES -->
+<section class="unis-section" id="universities">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-4 rv">
+      <div class="col-lg-7">
+        <span class="s-eyebrow">Our Partners</span>
+        <h2 class="s-title">Affiliated <span>Universities</span></h2>
+        <div class="s-line c"></div>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.05s"><div class="uni-logo">University of Oxford</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.08s"><div class="uni-logo">University of Cambridge</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.11s"><div class="uni-logo">UCL London</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.14s"><div class="uni-logo">Harvard University</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.17s"><div class="uni-logo">MIT Boston</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.2s"><div class="uni-logo">Univ. of Toronto</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.23s"><div class="uni-logo">Univ. of Melbourne</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.26s"><div class="uni-logo">TU Munich</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.29s"><div class="uni-logo">Univ. of Sydney</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.32s"><div class="uni-logo">NUS Singapore</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.35s"><div class="uni-logo">Queen Mary Univ.</div></div>
+      <div class="col-6 col-md-4 col-lg-2 rv" style="transition-delay:.38s"><div class="uni-logo">+ 490 More</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonials">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-5 rv">
+      <div class="col-lg-7">
+        <span class="s-eyebrow">Student Stories</span>
+        <h2 class="s-title">What Our <span style="color:var(--sky-light)">Students</span> Say</h2>
+        <div class="s-line c" style="background:linear-gradient(90deg,var(--orange),var(--sky-light))"></div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.05s"><div class="t-card"><div class="t-stars">★★★★★</div><p class="t-text">"Maryam Global made my UK dream come true! The team helped me secure admission at the University of Manchester and guided me through the entire visa process. Truly incredible service!"</p><div class="d-flex align-items-center gap-3"><div class="t-avatar">RA</div><div><div class="t-name">Rashida Akter</div><div class="t-loc">🇬🇧 University of Manchester, UK</div></div></div></div></div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.1s"><div class="t-card"><div class="t-stars">★★★★★</div><p class="t-text">"From SOP writing to visa interview prep, they handled everything professionally. Got a 50% scholarship at a Canadian university thanks to their expert guidance. Highly recommended!"</p><div class="d-flex align-items-center gap-3"><div class="t-avatar" style="background:linear-gradient(135deg,var(--orange),var(--orange-light))">TH</div><div><div class="t-name">Tanvir Hossain</div><div class="t-loc">🇨🇦 University of Toronto, Canada</div></div></div></div></div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.15s"><div class="t-card"><div class="t-stars">★★★★★</div><p class="t-text">"I was confused about which country to choose. The counsellors at Maryam Global spent hours understanding my goals. Helped me choose Australia and it was the best decision of my life!"</p><div class="d-flex align-items-center gap-3"><div class="t-avatar" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)">FK</div><div><div class="t-name">Fatema Khanam</div><div class="t-loc">🇦🇺 Univ. of Melbourne, Australia</div></div></div></div></div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.2s"><div class="t-card"><div class="t-stars">★★★★★</div><p class="t-text">"The visa team at Maryam Global is exceptional. My student visa was approved within 3 weeks! They know exactly what documents are needed. 100% trust them with every step."</p><div class="d-flex align-items-center gap-3"><div class="t-avatar" style="background:linear-gradient(135deg,#4a148c,#7b1fa2)">MI</div><div><div class="t-name">Mohsin Islam</div><div class="t-loc">🇩🇪 TU Munich, Germany</div></div></div></div></div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.25s"><div class="t-card"><div class="t-stars">★★★★★</div><p class="t-text">"As a nurse wanting to study in the UK, I had many specific requirements. Maryam Global found the perfect nursing programme for me. They genuinely care about your future!"</p><div class="d-flex align-items-center gap-3"><div class="t-avatar" style="background:linear-gradient(135deg,#880e4f,#c2185b)">SB</div><div><div class="t-name">Sumaiya Begum</div><div class="t-loc">🇬🇧 University of Leeds, UK</div></div></div></div></div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.3s"><div class="t-card"><div class="t-stars">★★★★★</div><p class="t-text">"Got into my first-choice university in the USA with a full scholarship! The team at Maryam Global is world-class. Their dedication and knowledge are truly unmatched in Bangladesh."</p><div class="d-flex align-items-center gap-3"><div class="t-avatar" style="background:linear-gradient(135deg,#e65100,#f57c00)">AR</div><div><div class="t-name">Arif Rahman</div><div class="t-loc">🇺🇸 NYU New York, USA</div></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <div class="container position-relative">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-8 rl">
+        <h2>Ready to Start Your <strong>Study Abroad Journey?</strong></h2>
+        <p class="mt-2 mb-0">Join 10,000+ students who trusted Maryam Global Consultancy to build their international academic career.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end rr">
+        <a href="#contact" class="btn-cta-w"><i class="bi bi-send-fill"></i>Book Free Counselling</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-section" id="blog">
+  <div class="container">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-7 rl">
+        <span class="s-eyebrow">Resources & News</span>
+        <h2 class="s-title">Latest <span>Blogs & Updates</span></h2>
+        <div class="s-line"></div>
+      </div>
+      <div class="col-lg-5 text-lg-end rr">
+        <a href="#" class="btn rounded-pill px-4 py-2 fw-bold" style="border:2px solid var(--sky);color:var(--sky);font-size:.82rem">View All Blogs <i class="bi bi-arrow-right-circle ms-1"></i></a>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.05s">
+        <div class="blog-card">
+          <div class="blog-img-wrap"><div class="b-cover" style="background:linear-gradient(135deg,#012169,#C8102E)"><i class="bi bi-flag-fill"></i></div><span class="blog-cat-badge">UK Study</span></div>
+          <div class="blog-body"><div class="blog-date"><i class="bi bi-calendar3 me-1"></i>March 5, 2026</div><div class="blog-title">UK Student Visa 2026: Complete Guide for Bangladeshi Students</div><p class="blog-exc">Everything you need to know about applying for a UK student visa in 2026, including new requirements and document checklists.</p><a href="#" class="blog-link">Read More <i class="bi bi-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.1s">
+        <div class="blog-card">
+          <div class="blog-img-wrap"><div class="b-cover" style="background:linear-gradient(135deg,#002868,#1565c0)"><i class="bi bi-currency-dollar"></i></div><span class="blog-cat-badge">Scholarships</span></div>
+          <div class="blog-body"><div class="blog-date"><i class="bi bi-calendar3 me-1"></i>February 20, 2026</div><div class="blog-title">Top 10 Scholarships for Bangladeshi Students in 2026</div><p class="blog-exc">Discover fully-funded and partial scholarship opportunities in UK, USA, Canada, and Australia available to Bangladeshi students.</p><a href="#" class="blog-link">Read More <i class="bi bi-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 rv" style="transition-delay:.15s">
+        <div class="blog-card">
+          <div class="blog-img-wrap"><div class="b-cover" style="background:linear-gradient(135deg,#111,#DD0000,#FFCE00)"><i class="bi bi-mortarboard-fill"></i></div><span class="blog-cat-badge">Germany</span></div>
+          <div class="blog-body"><div class="blog-date"><i class="bi bi-calendar3 me-1"></i>January 15, 2026</div><div class="blog-title">Study in Germany Tuition-Free: What You Need to Know</div><p class="blog-exc">Germany offers tuition-free education at public universities. Learn how Bangladeshi students can take advantage of this incredible opportunity.</p><a href="#" class="blog-link">Read More <i class="bi bi-arrow-right"></i></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / APPLY -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="row justify-content-center text-center mb-5 rv">
+      <div class="col-lg-7">
+        <span class="s-eyebrow">Get Started Today</span>
+        <h2 class="s-title">Book Your <span>Free Counselling</span></h2>
+        <div class="s-line c"></div>
+        <p class="text-muted" style="font-size:.88rem">Fill out the form and one of our expert advisors will contact you within 24 hours.</p>
+      </div>
+    </div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-4 rl">
+        <div class="contact-info-card">
+          <h5 class="fw-bold mb-4" style="color:#fff;font-size:1.05rem">Get In Touch</h5>
+          <div class="ci-item"><div class="ci-icon"><i class="bi bi-geo-alt-fill"></i></div><div><div class="ci-label">Head Office</div><div class="ci-val">Dhaka, Bangladesh</div></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="bi bi-telephone-fill"></i></div><div><div class="ci-label">Phone / WhatsApp</div><div class="ci-val">+880 1700-000000</div></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="bi bi-envelope-fill"></i></div><div><div class="ci-label">Email</div><div class="ci-val">info@maryamglobal.com</div></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="bi bi-clock-fill"></i></div><div><div class="ci-label">Office Hours</div><div class="ci-val">Mon–Sat: 9 AM – 6 PM</div></div></div>
+          <hr style="border-color:rgba(255,255,255,.15);margin:1.5rem 0">
+          <div class="ci-label mb-2">Follow Us</div>
+          <div>
+            <a href="#" style="color:rgba(255,255,255,.6);margin-right:14px;font-size:1.3rem;text-decoration:none;transition:.3s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'"><i class="bi bi-facebook"></i></a>
+            <a href="#" style="color:rgba(255,255,255,.6);margin-right:14px;font-size:1.3rem;text-decoration:none;transition:.3s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'"><i class="bi bi-instagram"></i></a>
+            <a href="#" style="color:rgba(255,255,255,.6);margin-right:14px;font-size:1.3rem;text-decoration:none;transition:.3s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'"><i class="bi bi-youtube"></i></a>
+            <a href="#" style="color:rgba(255,255,255,.6);font-size:1.3rem;text-decoration:none;transition:.3s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8 rr">
+        <div class="contact-form-card">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label">Full Name *</label><input type="text" class="form-control" placeholder="Your full name"></div>
+            <div class="col-md-6"><label class="form-label">Email Address *</label><input type="email" class="form-control" placeholder="your@email.com"></div>
+            <div class="col-md-6"><label class="form-label">Phone Number *</label><input type="tel" class="form-control" placeholder="+880 ..."></div>
+            <div class="col-md-6">
+              <label class="form-label">Preferred Destination</label>
+              <select class="form-select"><option value="">Select country...</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option>UAE</option><option>Other</option></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Study Level</label>
+              <select class="form-select"><option value="">Select level...</option><option>Foundation</option><option>Undergraduate</option><option>Postgraduate / Masters</option><option>MBA</option><option>PhD</option><option>Diploma</option></select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Intended Intake</label>
+              <select class="form-select"><option>September 2026</option><option>January 2027</option><option>May 2027</option><option>September 2027</option></select>
+            </div>
+            <div class="col-12"><label class="form-label">Your Message</label><textarea class="form-control" rows="4" placeholder="Tell us about your academic background and goals..."></textarea></div>
+            <div class="col-12"><button type="button" class="btn-submit"><i class="bi bi-send-fill me-2"></i>Submit & Book Free Counselling</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 col-md-6">
+        <div class="f-brand">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <svg width="48" height="48" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="60" r="34" fill="#2196d3"/><path d="M50 26 Q62 42 62 60 Q62 78 50 94 Q38 78 38 60 Q38 42 50 26Z" fill="white" opacity="0.22"/><path d="M16 60 Q34 52 50 52 Q66 52 84 60" stroke="white" stroke-width="2" fill="none" opacity="0.45"/><polygon points="50,12 20,26 50,34 80,26" fill="#1a1f6e"/><rect x="24" y="26" width="52" height="8" rx="2" fill="#1a1f6e"/><polygon points="60,50 78,40 68,60" fill="#f57c00"/></svg>
+            <div><div style="font-size:1.1rem;font-weight:900;color:#fff;line-height:1.1">MARYAM</div><div style="font-size:.75rem;color:#42aee8;font-weight:700">Global Consultancy</div></div>
+          </div>
+          <p>Maryam Global Consultancy is Bangladesh's trusted education consultancy helping students achieve their dream of studying abroad since 2015.</p>
+          <div class="f-socials mt-3">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="f-heading">Quick Links</div>
+        <ul class="f-links"><li><a href="#">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Services</a></li><li><a href="#">Countries</a></li><li><a href="#">Courses</a></li><li><a href="#contact">Apply Now</a></li></ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="f-heading">Destinations</div>
+        <ul class="f-links"><li><a href="#">🇬🇧 United Kingdom</a></li><li><a href="#">🇺🇸 United States</a></li><li><a href="#">🇨🇦 Canada</a></li><li><a href="#">🇦🇺 Australia</a></li><li><a href="#">🇩🇪 Germany</a></li><li><a href="#">🇦🇪 UAE</a></li></ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="f-heading">Services</div>
+        <ul class="f-links"><li><a href="#">Free Counselling</a></li><li><a href="#">University Admission</a></li><li><a href="#">Visa Processing</a></li><li><a href="#">Scholarship Help</a></li><li><a href="#">SOP Writing</a></li><li><a href="#">IELTS Prep</a></li></ul>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <div class="f-heading">Contact</div>
+        <ul class="f-links"><li><a href="#">📍 Dhaka Office</a></li><li><a href="#">📞 +880 1700-000000</a></li><li><a href="#">✉️ Email Us</a></li><li><a href="#">💬 WhatsApp</a></li><li><a href="#contact">📅 Book Appointment</a></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start">© 2026 Maryam Global Consultancy. All rights reserved.</div>
+        <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+          <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a> &nbsp;·&nbsp; <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/8801700000000" target="_blank" class="wa-btn" title="Chat on WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- BACK TO TOP -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-chevron-up"></i>
+</button>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Hero Swiper
+  new Swiper('.hero-swiper', {
+    loop: true,
+    effect: 'fade',
+    fadeEffect: { crossFade: true },
+    autoplay: { delay: 6500, disableOnInteraction: false },
+    pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }
+  });
+
+  // Sticky Nav + Back to Top
+  const nav = document.getElementById('mainNav');
+  const btt = document.getElementById('btt');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', scrollY > 80);
+    btt.classList.toggle('show', scrollY > 400);
+  });
+
+  // Scroll Reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.rv,.rl,.rr').forEach(el => obs.observe(el));
+
+  // Counter Animation
+  const counters = [
+    { el: document.getElementById('s1'), target: 10000, suffix: '+' },
+    { el: document.getElementById('s2'), target: 500, suffix: '+' },
+    { el: document.getElementById('s3'), target: 98, suffix: '%' },
+    { el: document.getElementById('s4'), target: 11, suffix: '+' }
+  ];
+  let counted = false;
+  const statsObs = new IntersectionObserver(entries => {
+    if(entries[0].isIntersecting && !counted) {
+      counted = true;
+      counters.forEach(({ el, target, suffix }) => {
+        let cur = 0;
+        const step = Math.ceil(target / 80);
+        const t = setInterval(() => {
+          cur = Math.min(cur + step, target);
+          el.innerHTML = (cur >= 1000 ? (cur/1000).toFixed(0)+'K' : cur) + '<span>' + suffix + '</span>';
+          if(cur >= target) clearInterval(t);
+        }, 25);
+      });
+    }
+  });
+  statsObs.observe(document.querySelector('.hero-stats'));
+
+  // Desktop dropdown hover
+  document.querySelectorAll('.navbar-nav .dropdown').forEach(d => {
+    d.addEventListener('mouseenter', () => {
+      if(window.innerWidth >= 992) {
+        const m = d.querySelector('.dropdown-menu');
+        if(m) m.classList.add('show');
+        d.querySelector('[data-bs-toggle="dropdown"]')?.setAttribute('aria-expanded','true');
+      }
+    });
+    d.addEventListener('mouseleave', () => {
+      if(window.innerWidth >= 992) {
+        const m = d.querySelector('.dropdown-menu');
+        if(m) m.classList.remove('show');
+        d.querySelector('[data-bs-toggle="dropdown"]')?.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  // Form submit
+  document.querySelector('.btn-submit')?.addEventListener('click', function() {
+    this.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Submitted! We\'ll contact you soon.';
+    this.style.background = 'linear-gradient(135deg,#1b5e20,#2e7d32)';
+    setTimeout(() => {
+      this.innerHTML = '<i class="bi bi-send-fill me-2"></i>Submit & Book Free Counselling';
+      this.style.background = '';
+    }, 4000);
+  });
+</script>
+</body>
+</html>
